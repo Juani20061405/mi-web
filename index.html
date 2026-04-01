@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>FollowBoost – Seguidores Reales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#080810;--bg2:#0d0d1c;--card:#111122;--card2:#161630;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#f0eeff;--muted:#7a7a9a;--muted2:#4a4a6a;
+  --ig:#e1306c;--ig2:#fd5949;
+  --tt:#69c9d0;
+  --sp:#1db954;--sp2:#1ed760;
+  --wa:#25D366;
+  --pu:#a78bfa;--pu2:#e879f9;
+  --gold:#f5c518;
+  --danger:#ef4444;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-size:16px;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:rgba(167,139,250,.35);border-radius:3px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:13px 5%;background:rgba(8,8,16,.92);backdrop-filter:blur(22px);border-bottom:1px solid var(--border)}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.65rem;letter-spacing:.06em;background:linear-gradient(90deg,var(--pu),var(--pu2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cart-btn{position:relative;display:flex;align-items:center;gap:7px;background:var(--card2);border:1px solid var(--border2);color:var(--text);padding:9px 18px;border-radius:50px;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:600;font-size:.88rem;transition:all .2s}
+.cart-btn:hover{border-color:var(--pu);background:rgba(167,139,250,.1)}
+.cart-count{position:absolute;top:-7px;right:-7px;background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;font-size:.62rem;font-weight:800;width:19px;height:19px;border-radius:50%;display:none;align-items:center;justify-content:center}
+.cart-count.show{display:flex}
+
+.hero{min-height:93vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 5% 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 40%,rgba(167,139,250,.11),transparent 68%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.28);border-radius:50px;padding:5px 15px;font-size:.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--pu);margin-bottom:22px;animation:fadeUp .5s both}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,6.5rem);letter-spacing:.02em;line-height:.9;margin-bottom:18px;animation:fadeUp .5s .07s both}
+h1 em{font-style:normal;background:linear-gradient(120deg,var(--ig),var(--pu),var(--sp));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.05rem;color:var(--muted);max-width:450px;margin:0 auto 34px;font-weight:300;animation:fadeUp .5s .14s both}
+.hero-platforms{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;animation:fadeUp .5s .2s both}
+.hpill{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:50px;font-size:.78rem;font-weight:600;border:1px solid}
+.hpill-ig{color:var(--ig2);border-color:rgba(225,48,108,.3);background:rgba(225,48,108,.07)}
+.hpill-tt{color:var(--tt);border-color:rgba(105,201,208,.3);background:rgba(105,201,208,.07)}
+.hpill-sp{color:var(--sp2);border-color:rgba(29,185,84,.3);background:rgba(29,185,84,.07)}
+.btn-cta{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;padding:14px 34px;border-radius:50px;font-weight:700;font-size:.97rem;cursor:pointer;border:none;font-family:'Outfit',sans-serif;box-shadow:0 0 40px rgba(167,139,250,.3);transition:transform .2s,box-shadow .2s;animation:fadeUp .5s .27s both}
+.btn-cta:hover{transform:translateY(-3px);box-shadow:0 12px 50px rgba(167,139,250,.48)}
+
+#catalog{padding:70px 5% 60px;position:relative;z-index:1}
+.sec-title{text-align:center;margin-bottom:44px}
+.sec-title h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:.05em;margin-bottom:6px}
+.sec-title p{color:var(--muted);font-size:.97rem}
+
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:44px}
+.tab{display:flex;align-items:center;gap:8px;padding:11px 22px;border-radius:50px;font-weight:600;font-size:.88rem;cursor:pointer;border:2px solid var(--border);background:var(--card);color:var(--muted);transition:all .22s}
+.tab-ig.active,.tab-ig:hover{border-color:var(--ig);color:var(--ig);background:rgba(225,48,108,.08)}
+.tab-tt.active,.tab-tt:hover{border-color:var(--tt);color:var(--tt);background:rgba(105,201,208,.08)}
+.tab-sp.active,.tab-sp:hover{border-color:var(--sp);color:var(--sp);background:rgba(29,185,84,.08)}
+.tab svg{width:18px;height:18px}
+
+.svc-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.svc-tab{padding:7px 18px;border-radius:50px;font-size:.82rem;font-weight:600;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Outfit',sans-serif;transition:all .18s}
+.svc-tab.active{background:var(--card2);color:var(--text);border-color:var(--border2)}
+
+.panel{display:none}.panel.active{display:block}
+.svc-panel{display:none}.svc-panel.active{display:block}
+
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;max-width:1060px;margin:0 auto}
+.product-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 18px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.product-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity .25s}
+.product-card:hover{transform:translateY(-4px)}
+.product-card:hover::before{opacity:1}
+.ig-card::before{background:linear-gradient(90deg,var(--ig),var(--ig2))}
+.ig-card:hover{box-shadow:0 14px 40px rgba(225,48,108,.18);border-color:rgba(225,48,108,.3)}
+.tt-card::before{background:linear-gradient(90deg,#ee1d52,var(--tt))}
+.tt-card:hover{box-shadow:0 14px 40px rgba(105,201,208,.15);border-color:rgba(105,201,208,.3)}
+.sp-card::before{background:linear-gradient(90deg,var(--sp),var(--sp2))}
+.sp-card:hover{box-shadow:0 14px 40px rgba(29,185,84,.18);border-color:rgba(29,185,84,.3)}
+
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.card-badge{font-size:.65rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:50px}
+.badge-ig{background:rgba(225,48,108,.18);color:var(--ig)}
+.badge-tt{background:rgba(105,201,208,.18);color:var(--tt)}
+.badge-sp{background:rgba(29,185,84,.18);color:var(--sp)}
+.badge-hot{background:rgba(245,197,24,.15);color:var(--gold)}
+.card-qty{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.02em;line-height:1;margin-bottom:2px}
+.card-unit{font-size:.76rem;color:var(--muted);margin-bottom:12px}
+.ig-card .card-price-usd{color:var(--ig)}
+.tt-card .card-price-usd{color:var(--tt)}
+.sp-card .card-price-usd{color:var(--sp)}
+.card-price-usd{font-size:1.25rem;font-weight:800;margin-bottom:2px}
+.card-price-ars{font-size:.8rem;color:var(--muted);margin-bottom:14px}
+.add-btn{width:100%;padding:9px;border-radius:10px;border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:700;font-size:.85rem;transition:all .18s}
+.add-btn-ig{background:rgba(225,48,108,.15);color:var(--ig)}.add-btn-ig:hover{background:rgba(225,48,108,.3)}
+.add-btn-tt{background:rgba(105,201,208,.15);color:var(--tt)}.add-btn-tt:hover{background:rgba(105,201,208,.3)}
+.add-btn-sp{background:rgba(29,185,84,.15);color:var(--sp)}.add-btn-sp:hover{background:rgba(29,185,84,.3)}
+.add-btn.added{background:rgba(34,197,94,.2);color:#22c55e}
+
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);z-index:400;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.show{opacity:1;pointer-events:all}
+
+.cart-drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg2);border-left:1px solid var(--border2);z-index:500;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.cart-drawer.open{transform:translateX(0)}
+.drawer-head{padding:22px 20px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.drawer-head h3{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.05em}
+.close-btn{background:none;border:none;color:var(--muted);font-size:1.5rem;cursor:pointer;padding:4px;line-height:1;transition:color .15s}
+.close-btn:hover{color:var(--text)}
+.drawer-body{flex:1;overflow-y:auto;padding:16px 20px}
+.empty-cart{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-cart svg{width:52px;height:52px;opacity:.3;margin-bottom:14px}
+.cart-item{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.cart-item:last-child{border-bottom:none}
+.item-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.2rem}
+.icon-ig{background:rgba(225,48,108,.15)}.icon-tt{background:rgba(105,201,208,.15)}.icon-sp{background:rgba(29,185,84,.15)}
+.item-info{flex:1}
+.item-name{font-weight:600;font-size:.88rem;margin-bottom:2px}
+.item-detail{font-size:.78rem;color:var(--muted)}
+.item-right{text-align:right;flex-shrink:0}
+.item-price{font-weight:700;font-size:.9rem;margin-bottom:2px}
+.item-ars{font-size:.72rem;color:var(--muted);margin-bottom:6px}
+.item-remove{background:none;border:none;color:var(--muted2);font-size:.75rem;cursor:pointer;transition:color .15s}
+.item-remove:hover{color:var(--danger)}
+.item-username{margin-top:7px;padding:5px 10px;border-radius:7px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text);font-family:'Outfit',sans-serif;font-size:.78rem;width:100%;transition:border-color .15s}
+.item-username:focus{outline:none;border-color:var(--pu)}
+.item-username::placeholder{color:var(--muted2)}
+
+.drawer-footer{padding:18px 20px;border-top:1px solid var(--border);background:var(--bg2)}
+.total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.total-label{color:var(--muted);font-size:.9rem}
+.total-usd{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.03em;color:var(--pu)}
+.total-ars{font-size:.8rem;color:var(--muted);text-align:right;margin-bottom:14px}
+.checkout-btn{width:100%;padding:14px;border-radius:12px;border:none;cursor:pointer;background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;transition:filter .2s,transform .2s}
+.checkout-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.checkout-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+.modal{position:fixed;inset:0;z-index:600;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.show{opacity:1;pointer-events:all}
+.modal-box{background:var(--bg2);border:1px solid var(--border2);border-radius:22px;padding:30px 28px;max-width:440px;width:100%;transform:translateY(20px);transition:transform .25s;max-height:90vh;overflow-y:auto}
+.modal.show .modal-box{transform:translateY(0)}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.04em;margin-bottom:6px}
+.modal-sub{color:var(--muted);font-size:.88rem;margin-bottom:22px}
+.upsell-item{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:all .2s}
+.upsell-item:hover,.upsell-item.selected{border-color:var(--pu);background:rgba(167,139,250,.08)}
+.upsell-left{display:flex;align-items:center;gap:12px}
+.upsell-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.upsell-name{font-weight:600;font-size:.88rem}
+.upsell-qty{font-size:.78rem;color:var(--muted)}
+.upsell-price{font-weight:700;font-size:.9rem;color:var(--pu)}
+.upsell-check{width:20px;height:20px;border-radius:50%;background:var(--pu);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:#fff;margin-top:4px;margin-left:auto;opacity:0;transition:opacity .15s}
+.upsell-item.selected .upsell-check{opacity:1}
+.modal-actions{display:flex;gap:10px;margin-top:20px}
+.btn-skip{flex:1;padding:12px;border-radius:10px;border:1px solid var(--border);background:none;color:var(--muted);cursor:pointer;font-family:'Outfit',sans-serif;font-weight:600;font-size:.9rem;transition:all .18s}
+.btn-skip:hover{color:var(--text);border-color:var(--border2)}
+.btn-add-upsells{flex:2;padding:12px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:700;font-size:.9rem;transition:filter .18s}
+.btn-add-upsells:hover{filter:brightness(1.1)}
+
+.co-modal{position:fixed;inset:0;z-index:700;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
+.co-modal.show{opacity:1;pointer-events:all}
+.co-box{background:var(--bg2);border:1px solid var(--border2);border-radius:22px;padding:32px 28px;max-width:460px;width:100%;transform:translateY(20px);transition:transform .25s;max-height:93vh;overflow-y:auto}
+.co-modal.show .co-box{transform:translateY(0)}
+
+.steps-bar{display:flex;align-items:center;margin-bottom:28px}
+.step-dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--muted);flex-shrink:0;transition:all .2s;background:var(--card)}
+.step-dot.active{border-color:var(--pu);background:rgba(167,139,250,.15);color:var(--pu)}
+.step-dot.done{border-color:var(--sp);background:rgba(29,185,84,.15);color:var(--sp)}
+.step-line{flex:1;height:2px;background:var(--border);transition:background .2s}
+.step-line.done{background:rgba(29,185,84,.4)}
+
+.cstep{display:none}.cstep.active{display:block}
+.co-title{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.04em;margin-bottom:6px}
+.co-sub{color:var(--muted);font-size:.85rem;margin-bottom:20px}
+.co-item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:.87rem}
+.co-item:last-child{border-bottom:none}
+.co-item-label{color:var(--muted);max-width:250px}
+.co-item-val{font-weight:600}
+.co-total-row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--border2)}
+.co-total-usd{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--pu)}
+.co-total-ars{font-size:.8rem;color:var(--muted);margin-top:2px}
+
+.transfer-box{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:18px;margin:14px 0}
+.tr-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:.86rem}
+.tr-row:last-child{border-bottom:none}
+.tr-key{color:var(--muted)}
+.tr-val{font-weight:600;display:flex;align-items:center;gap:8px;font-family:monospace;font-size:.82rem}
+.copy-btn{background:none;border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:.72rem;padding:2px 8px;border-radius:4px;font-family:'Outfit',sans-serif;transition:all .15s}
+.copy-btn:hover{border-color:var(--pu);color:var(--pu)}
+.copy-btn.copied{border-color:var(--sp);color:var(--sp)}
+
+.warn-box{background:rgba(245,197,24,.07);border:1px solid rgba(245,197,24,.22);border-radius:12px;padding:13px 15px;margin:12px 0;font-size:.83rem;display:flex;align-items:flex-start;gap:10px}
+.warn-box svg{width:17px;height:17px;flex-shrink:0;color:var(--gold);margin-top:1px}
+.warn-text{color:rgba(245,197,24,.9)}
+.info-box{background:rgba(167,139,250,.07);border:1px solid rgba(167,139,250,.2);border-radius:12px;padding:13px 15px;margin:12px 0;font-size:.83rem;color:rgba(167,139,250,.9)}
+
+.co-btns{display:flex;gap:10px;margin-top:20px}
+.btn-back{flex:1;padding:12px;border-radius:10px;border:1px solid var(--border);background:none;color:var(--muted);cursor:pointer;font-family:'Outfit',sans-serif;font-weight:600;transition:all .18s}
+.btn-back:hover{color:var(--text);border-color:var(--border2)}
+.btn-next{flex:2;padding:12px;border-radius:10px;border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:700;font-size:.95rem;transition:filter .18s}
+.btn-next:hover{filter:brightness(1.1)}
+.btn-purple{background:linear-gradient(135deg,var(--pu),var(--pu2));color:#fff}
+.btn-wa{background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-wa svg{width:20px;height:20px;fill:#fff}
+
+.how{padding:80px 5%;background:var(--bg2);position:relative;z-index:1}
+.how-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;max-width:860px;margin:0 auto}
+.how-step{text-align:center;padding:28px 18px}
+.how-num{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,rgba(167,139,250,.2),rgba(232,121,249,.2));border:1px solid rgba(167,139,250,.3);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--pu);margin:0 auto 16px}
+.how-step h3{font-size:1rem;font-weight:700;margin-bottom:7px}
+.how-step p{color:var(--muted);font-size:.87rem}
+
+.faq{padding:80px 5%;position:relative;z-index:1}
+.faq-wrap{max-width:660px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--border);padding:20px 0}
+.faq-q{font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.95rem}
+.faq-q::after{content:'+';font-size:1.4rem;color:var(--pu);font-weight:300;flex-shrink:0;transition:transform .2s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s,padding .2s;color:var(--muted);font-size:.88rem}
+.faq-item.open .faq-a{max-height:200px;padding-top:11px}
+
+.cta-bot{padding:90px 5%;text-align:center;position:relative;z-index:1}
+.cta-box{max-width:580px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:26px;padding:58px 44px;position:relative;overflow:hidden}
+.cta-box::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(167,139,250,.14),transparent 65%);pointer-events:none}
+.cta-box h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:.04em;margin-bottom:12px}
+.cta-box p{color:var(--muted);margin-bottom:30px}
+.btn-wa-big{display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;padding:14px 34px;border-radius:50px;font-weight:700;font-size:.97rem;box-shadow:0 0 40px rgba(37,211,102,.35);transition:transform .2s,box-shadow .2s}
+.btn-wa-big:hover{transform:translateY(-3px);box-shadow:0 12px 50px rgba(37,211,102,.52)}
+.btn-wa-big svg{width:22px;height:22px;fill:#fff}
+
+footer{text-align:center;padding:26px 5%;border-top:1px solid var(--border);color:var(--muted);font-size:.82rem;position:relative;z-index:1}
+footer span{color:var(--pu)}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.35);color:#22c55e;padding:10px 22px;border-radius:50px;font-size:.85rem;font-weight:600;z-index:900;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:600px){
+  .products{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}
+  .cta-box{padding:36px 22px}
+  nav{padding:13px 4%}
+  .cart-btn span{display:none}
+  .co-box,.modal-box{padding:22px 16px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">FollowBoost</div>
+  <button class="cart-btn" onclick="openCart()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61L23 6H6"/></svg>
+    <span>Carrito</span>
+    <div class="cart-count" id="cartCount">0</div>
+  </button>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">⚡ Entrega garantizada en 24–72hs</div>
+  <h1>CRECÉ EN<br><em>REDES SOCIALES</em></h1>
+  <p class="hero-sub">Seguidores reales para Instagram, TikTok y reproducciones en Spotify. Sin contraseña, soporte por WhatsApp.</p>
+  <div class="hero-platforms">
+    <span class="hpill hpill-ig">📸 Instagram</span>
+    <span class="hpill hpill-tt">🎵 TikTok</span>
+    <span class="hpill hpill-sp">🎧 Spotify</span>
+  </div>
+  <button class="btn-cta" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
+    Ver todos los servicios ↓
+  </button>
+</section>
+
+<section id="catalog">
+  <div class="sec-title reveal">
+    <h2>Servicios disponibles</h2>
+    <p>Elegí la plataforma, el servicio y la cantidad que necesitás</p>
+  </div>
+  <div class="tabs reveal">
+    <div class="tab tab-ig active" onclick="switchPlatform('ig',this)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      Instagram
+    </div>
+    <div class="tab tab-tt" onclick="switchPlatform('tt',this)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.21 8.21 0 004.79 1.52V6.78a4.85 4.85 0 01-1.02-.09z"/></svg>
+      TikTok
+    </div>
+    <div class="tab tab-sp" onclick="switchPlatform('sp',this)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+      Spotify
+    </div>
+  </div>
+
+  <!-- INSTAGRAM -->
+  <div id="panel-ig" class="panel active" style="padding:0 5% 60px">
+    <div class="svc-tabs">
+      <button class="svc-tab active" onclick="switchSvc('ig','followers',this)">👥 Seguidores</button>
+      <button class="svc-tab" onclick="switchSvc('ig','likes',this)">❤️ Likes</button>
+      <button class="svc-tab" onclick="switchSvc('ig','views',this)">👁 Views</button>
+    </div>
+    <div id="ig-followers" class="svc-panel active"><div class="products" id="prod-ig-followers"></div></div>
+    <div id="ig-likes"     class="svc-panel">         <div class="products" id="prod-ig-likes"></div></div>
+    <div id="ig-views"     class="svc-panel">         <div class="products" id="prod-ig-views"></div></div>
+  </div>
+
+  <!-- TIKTOK -->
+  <div id="panel-tt" class="panel" style="padding:0 5% 60px">
+    <div class="svc-tabs">
+      <button class="svc-tab active" onclick="switchSvc('tt','followers',this)">👥 Seguidores</button>
+      <button class="svc-tab" onclick="switchSvc('tt','likes',this)">❤️ Likes</button>
+      <button class="svc-tab" onclick="switchSvc('tt','views',this)">👁 Views</button>
+    </div>
+    <div id="tt-followers" class="svc-panel active"><div class="products" id="prod-tt-followers"></div></div>
+    <div id="tt-likes"     class="svc-panel">         <div class="products" id="prod-tt-likes"></div></div>
+    <div id="tt-views"     class="svc-panel">         <div class="products" id="prod-tt-views"></div></div>
+  </div>
+
+  <!-- SPOTIFY -->
+  <div id="panel-sp" class="panel" style="padding:0 5% 60px">
+    <div style="max-width:700px;margin:0 auto 26px;background:rgba(29,185,84,.07);border:1px solid rgba(29,185,84,.2);border-radius:14px;padding:13px 17px;font-size:.86rem;color:rgba(29,185,84,.9)">
+      🎵 Reproducciones para tus tracks. Solo necesitamos el link de la canción, sin contraseña.
+    </div>
+    <div class="products" id="prod-sp"></div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="sec-title reveal"><h2>¿CÓMO FUNCIONA?</h2><p>Tres pasos y listo</p></div>
+  <div class="how-steps">
+    <div class="how-step reveal"><div class="how-num">1</div><h3>Agregás al carrito</h3><p>Seleccionás el servicio, la cantidad y tu @usuario. Todo desde la web.</p></div>
+    <div class="how-step reveal"><div class="how-num">2</div><h3>Transferís el pago</h3><p>Pagás por Mercado Pago o transferencia bancaria con el alias o CVU que te mostramos.</p></div>
+    <div class="how-step reveal"><div class="how-num">3</div><h3>Confirmás por WhatsApp</h3><p>Nos enviás el comprobante y en 24–72hs tu cuenta empieza a crecer.</p></div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="sec-title reveal"><h2>PREGUNTAS FRECUENTES</h2></div>
+  <div class="faq-wrap reveal">
+    <div class="faq-item"><div class="faq-q">¿Necesitan mi contraseña?</div><div class="faq-a">No, jamás. Solo necesitamos el @usuario o link de tu cuenta/canción.</div></div>
+    <div class="faq-item"><div class="faq-q">¿Cuándo llegan los seguidores o reproducciones?</div><div class="faq-a">La entrega comienza dentro de las 24hs de confirmado el pago. Puede tardar hasta 72hs para completarse de forma gradual y natural.</div></div>
+    <div class="faq-item"><div class="faq-q">¿Qué métodos de pago aceptan?</div><div class="faq-a">Mercado Pago (alias) y transferencia bancaria (CVU). Al momento del checkout te mostramos todos los datos. Solo aceptamos transferencia, no efectivo.</div></div>
+    <div class="faq-item"><div class="faq-q">¿Mi cuenta tiene que estar en público?</div><div class="faq-a">Sí, durante la entrega la cuenta debe estar en modo público. Después podés pasarla a privada si querés.</div></div>
+    <div class="faq-item"><div class="faq-q">¿Tienen cantidades personalizadas?</div><div class="faq-a">¡Sí! Escribinos por WhatsApp y te armamos un presupuesto a medida para cualquier cantidad.</div></div>
+  </div>
+</section>
+
+<section class="cta-bot">
+  <div class="cta-box reveal">
+    <h2>¿DUDAS? <span style="color:var(--sp)">ESCRIBINOS</span></h2>
+    <p>Atención personalizada por WhatsApp, te respondemos al toque.</p>
+    <a class="btn-wa-big" href="https://wa.me/5491127060933?text=Hola!%20Tengo%20una%20consulta%20sobre%20FollowBoost" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Hablar por WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer><p>© 2025 <span>FollowBoost</span> · Todos los derechos reservados · Pagos por transferencia bancaria y Mercado Pago</p></footer>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>🛒 Tu carrito</h3>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody">
+    <div class="empty-cart" id="emptyCart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61L23 6H6"/></svg>
+      <p>Tu carrito está vacío.<br>¡Agregá un servicio para empezar!</p>
+    </div>
+    <div id="cartItems"></div>
+  </div>
+  <div class="drawer-footer">
+    <div class="total-row">
+      <span class="total-label">Total</span>
+      <span class="total-usd" id="totalUsd">$0.00 USD</span>
+    </div>
+    <div class="total-ars" id="totalArs">$0 ARS</div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="openCheckout()" disabled>Ir al pago →</button>
+  </div>
+</div>
+
+<!-- UPSELL MODAL -->
+<div class="modal" id="upsellModal">
+  <div class="modal-box">
+    <div class="modal-title">💡 ¿Completás tu pedido?</div>
+    <div class="modal-sub" id="upsellSub"></div>
+    <div id="upsellItems"></div>
+    <div class="modal-actions">
+      <button class="btn-skip" onclick="skipUpsell()">No, gracias</button>
+      <button class="btn-add-upsells" onclick="addUpsells()">Agregar al carrito ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="co-modal" id="coModal">
+  <div class="co-box">
+    <div class="steps-bar">
+      <div class="step-dot active" id="sd1">1</div>
+      <div class="step-line" id="sl1"></div>
+      <div class="step-dot" id="sd2">2</div>
+      <div class="step-line" id="sl2"></div>
+      <div class="step-dot" id="sd3">3</div>
+    </div>
+
+    <!-- PASO 1: Revisar pedido -->
+    <div class="cstep active" id="cs1">
+      <div class="co-title">Revisá tu pedido</div>
+      <div class="co-sub">Confirmá que todo esté correcto antes de pagar</div>
+      <div id="coItems"></div>
+      <div class="co-total-row">
+        <span style="font-weight:600">Total</span>
+        <div style="text-align:right">
+          <div class="co-total-usd" id="coUsd"></div>
+          <div class="co-total-ars" id="coArs"></div>
+        </div>
+      </div>
+      <div class="co-btns">
+        <button class="btn-back" onclick="closeCheckout()">Cancelar</button>
+        <button class="btn-next btn-purple" onclick="goStep(2)">Confirmar pedido →</button>
+      </div>
+    </div>
+
+    <!-- PASO 2: Datos de pago -->
+    <div class="cstep" id="cs2">
+      <div class="co-title">💳 Datos para transferir</div>
+      <div class="co-sub">Realizá el pago antes de continuar</div>
+      <div class="warn-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span class="warn-text"><strong>Importante:</strong> El pago es únicamente por transferencia o Mercado Pago. No aceptamos efectivo ni otros métodos.</span>
+      </div>
+      <div class="transfer-box">
+        <div class="tr-row"><span class="tr-key">Alias MP</span><span class="tr-val">juani.arana.mp <button class="copy-btn" onclick="cp('juani.arana.mp',this)">Copiar</button></span></div>
+        <div class="tr-row"><span class="tr-key">CVU</span><span class="tr-val" style="font-size:.76rem">0000003100021997762562 <button class="copy-btn" onclick="cp('0000003100021997762562',this)">Copiar</button></span></div>
+        <div class="tr-row"><span class="tr-key">Titular</span><span class="tr-val" style="font-family:'Outfit',sans-serif">Juan Ignacio Arana</span></div>
+        <div class="tr-row"><span class="tr-key">Monto USD</span><span class="tr-val" id="payUsd" style="color:var(--pu)"></span></div>
+        <div class="tr-row"><span class="tr-key">Monto ARS</span><span class="tr-val" id="payArs" style="color:var(--pu)"></span></div>
+      </div>
+      <div class="info-box">ℹ️ Podés pagar en ARS al tipo de cambio del día (1 USD = $1.350 ARS). Ante dudas escribinos por WhatsApp.</div>
+      <div class="co-btns">
+        <button class="btn-back" onclick="goStep(1)">← Atrás</button>
+        <button class="btn-next btn-purple" onclick="goStep(3)">Ya transferí →</button>
+      </div>
+    </div>
+
+    <!-- PASO 3: Enviar a WhatsApp -->
+    <div class="cstep" id="cs3">
+      <div class="co-title">✅ ¡Casi listo!</div>
+      <div class="co-sub">Envianos el comprobante por WhatsApp para procesar tu pedido</div>
+      <div class="info-box">📲 Al tocar el botón se abre WhatsApp con el detalle de tu pedido. Solo adjuntá la captura del comprobante de pago.</div>
+      <div class="transfer-box" id="finalSummary" style="margin-top:14px"></div>
+      <div class="co-btns" style="margin-top:20px">
+        <button class="btn-back" onclick="goStep(2)">← Atrás</button>
+        <button class="btn-next btn-wa" onclick="sendWA()">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Enviar comprobante por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ARS = 1350;
+const WA  = '5491127060933';
+const PLAT = {ig:'Instagram', tt:'TikTok', sp:'Spotify'};
+const EMOJI = {ig:'📸', tt:'🎵', sp:'🎧'};
+const SVC  = {followers:'Seguidores', likes:'Likes', views:'Views', plays:'Reproducciones'};
+
+/* ── CATALOG DATA (precios RizzUp ×1.20) ── */
+const CAT = {
+  ig:{
+    followers:[
+      {id:'ig-f-1',  qty:'500',     unit:'Seguidores', price:5.99,   hot:false, svc:'followers', p:'ig'},
+      {id:'ig-f-2',  qty:'1.200',   unit:'Seguidores', price:11.99,  hot:false, svc:'followers', p:'ig'},
+      {id:'ig-f-3',  qty:'2.500',   unit:'Seguidores', price:23.99,  hot:true,  svc:'followers', p:'ig'},
+      {id:'ig-f-4',  qty:'6.500',   unit:'Seguidores', price:59.99,  hot:false, svc:'followers', p:'ig'},
+      {id:'ig-f-5',  qty:'14.000',  unit:'Seguidores', price:119.99, hot:false, svc:'followers', p:'ig'},
+      {id:'ig-f-6',  qty:'25.000',  unit:'Seguidores', price:179.99, hot:false, svc:'followers', p:'ig'},
+    ],
+    likes:[
+      {id:'ig-l-1',  qty:'80',      unit:'Likes', price:1.19,   hot:false, svc:'likes', p:'ig'},
+      {id:'ig-l-2',  qty:'500',     unit:'Likes', price:5.99,   hot:false, svc:'likes', p:'ig'},
+      {id:'ig-l-3',  qty:'1.200',   unit:'Likes', price:11.99,  hot:true,  svc:'likes', p:'ig'},
+      {id:'ig-l-4',  qty:'2.500',   unit:'Likes', price:23.99,  hot:false, svc:'likes', p:'ig'},
+      {id:'ig-l-5',  qty:'6.500',   unit:'Likes', price:59.99,  hot:false, svc:'likes', p:'ig'},
+      {id:'ig-l-6',  qty:'14.000',  unit:'Likes', price:119.99, hot:false, svc:'likes', p:'ig'},
+    ],
+    views:[
+      {id:'ig-v-1',  qty:'1.000',   unit:'Views', price:1.19,   hot:false, svc:'views', p:'ig'},
+      {id:'ig-v-2',  qty:'5.000',   unit:'Views', price:5.99,   hot:false, svc:'views', p:'ig'},
+      {id:'ig-v-3',  qty:'15.000',  unit:'Views', price:11.99,  hot:true,  svc:'views', p:'ig'},
+      {id:'ig-v-4',  qty:'30.000',  unit:'Views', price:23.99,  hot:false, svc:'views', p:'ig'},
+      {id:'ig-v-5',  qty:'75.000',  unit:'Views', price:59.99,  hot:false, svc:'views', p:'ig'},
+      {id:'ig-v-6',  qty:'175.000', unit:'Views', price:119.99, hot:false, svc:'views', p:'ig'},
+    ]
+  },
+  tt:{
+    followers:[
+      {id:'tt-f-1',  qty:'500',     unit:'Seguidores', price:5.99,   hot:false, svc:'followers', p:'tt'},
+      {id:'tt-f-2',  qty:'1.200',   unit:'Seguidores', price:11.99,  hot:false, svc:'followers', p:'tt'},
+      {id:'tt-f-3',  qty:'2.500',   unit:'Seguidores', price:23.99,  hot:true,  svc:'followers', p:'tt'},
+      {id:'tt-f-4',  qty:'6.500',   unit:'Seguidores', price:59.99,  hot:false, svc:'followers', p:'tt'},
+      {id:'tt-f-5',  qty:'14.000',  unit:'Seguidores', price:119.99, hot:false, svc:'followers', p:'tt'},
+      {id:'tt-f-6',  qty:'25.000',  unit:'Seguidores', price:179.99, hot:false, svc:'followers', p:'tt'},
+    ],
+    likes:[
+      {id:'tt-l-1',  qty:'80',      unit:'Likes', price:1.19,   hot:false, svc:'likes', p:'tt'},
+      {id:'tt-l-2',  qty:'500',     unit:'Likes', price:5.99,   hot:false, svc:'likes', p:'tt'},
+      {id:'tt-l-3',  qty:'1.200',   unit:'Likes', price:11.99,  hot:true,  svc:'likes', p:'tt'},
+      {id:'tt-l-4',  qty:'2.500',   unit:'Likes', price:23.99,  hot:false, svc:'likes', p:'tt'},
+      {id:'tt-l-5',  qty:'6.500',   unit:'Likes', price:59.99,  hot:false, svc:'likes', p:'tt'},
+      {id:'tt-l-6',  qty:'14.000',  unit:'Likes', price:119.99, hot:false, svc:'likes', p:'tt'},
+    ],
+    views:[
+      {id:'tt-v-1',  qty:'1.000',   unit:'Views', price:1.19,   hot:false, svc:'views', p:'tt'},
+      {id:'tt-v-2',  qty:'5.000',   unit:'Views', price:5.99,   hot:false, svc:'views', p:'tt'},
+      {id:'tt-v-3',  qty:'15.000',  unit:'Views', price:11.99,  hot:true,  svc:'views', p:'tt'},
+      {id:'tt-v-4',  qty:'30.000',  unit:'Views', price:23.99,  hot:false, svc:'views', p:'tt'},
+      {id:'tt-v-5',  qty:'75.000',  unit:'Views', price:59.99,  hot:false, svc:'views', p:'tt'},
+      {id:'tt-v-6',  qty:'175.000', unit:'Views', price:119.99, hot:false, svc:'views', p:'tt'},
+    ]
+  },
+  sp:[
+    {id:'sp-1', qty:'1.000',  unit:'Reproducciones', price:8.29,  hot:false, svc:'plays', p:'sp'},
+    {id:'sp-2', qty:'2.000',  unit:'Reproducciones', price:14.99, hot:false, svc:'plays', p:'sp'},
+    {id:'sp-3', qty:'5.000',  unit:'Reproducciones', price:29.99, hot:true,  svc:'plays', p:'sp'},
+    {id:'sp-4', qty:'10.000', unit:'Reproducciones', price:54.99, hot:false, svc:'plays', p:'sp'},
+  ]
+};
+
+/* FLATTEN for lookup */
+function allProducts(){
+  let all=[];
+  ['ig','tt'].forEach(pl=>['followers','likes','views'].forEach(sv=>all.push(...CAT[pl][sv])));
+  all.push(...CAT.sp);
+  return all;
+}
+function findProd(id){ return allProducts().find(p=>p.id===id); }
+
+/* ── RENDER ── */
+function renderGrid(containerId, items){
+  const el=document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML=items.map(p=>`
+    <div class="product-card ${p.p}-card">
+      <div class="card-top">
+        <span class="card-badge badge-${p.p}">${SVC[p.svc]}</span>
+        ${p.hot?'<span class="card-badge badge-hot">🔥 Popular</span>':'<span></span>'}
+      </div>
+      <div class="card-qty">${p.qty}</div>
+      <div class="card-unit">${p.unit}</div>
+      <div class="card-price-usd">$${p.price.toFixed(2)} USD</div>
+      <div class="card-price-ars">$${Math.round(p.price*ARS).toLocaleString('es-AR')} ARS</div>
+      <button class="add-btn add-btn-${p.p}" id="btn-${p.id}" onclick="addToCart('${p.id}')">+ Agregar al carrito</button>
+    </div>`).join('');
+}
+
+function initCatalog(){
+  renderGrid('prod-ig-followers', CAT.ig.followers);
+  renderGrid('prod-ig-likes',     CAT.ig.likes);
+  renderGrid('prod-ig-views',     CAT.ig.views);
+  renderGrid('prod-tt-followers', CAT.tt.followers);
+  renderGrid('prod-tt-likes',     CAT.tt.likes);
+  renderGrid('prod-tt-views',     CAT.tt.views);
+  renderGrid('prod-sp',           CAT.sp);
+}
+
+/* ── TABS ── */
+function switchPlatform(plat,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+plat).classList.add('active');
+  document.getElementById('catalog').scrollIntoView({behavior:'smooth',block:'start'});
+  window.scrollBy(0,-80);
+}
+function switchSvc(plat,svc,el){
+  el.closest('.panel').querySelectorAll('.svc-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  ['followers','likes','views'].forEach(s=>{
+    const el2=document.getElementById(plat+'-'+s);
+    if(el2) el2.classList.toggle('active',s===svc);
+  });
+}
+
+/* ── CART STATE ── */
+let cart=[], pendingItem=null, selUpsells=[];
+
+/* ── ADD TO CART → UPSELL ── */
+function addToCart(id){
+  const prod=findProd(id);
+  if(!prod) return;
+  if(cart.find(c=>c.id===id)){ showToast('Ya está en tu carrito ✓'); return; }
+  pendingItem={...prod, username:''};
+  showUpsell(prod);
+}
+
+function showUpsell(prod){
+  const {p, svc}=prod;
+  let suggs=[];
+  if(p==='ig'){
+    if(svc==='followers') suggs=[CAT.ig.likes[1], CAT.ig.views[1]];
+    else if(svc==='likes') suggs=[CAT.ig.followers[1], CAT.ig.views[1]];
+    else suggs=[CAT.ig.followers[0], CAT.ig.likes[1]];
+  } else if(p==='tt'){
+    if(svc==='followers') suggs=[CAT.tt.likes[1], CAT.tt.views[1]];
+    else if(svc==='likes') suggs=[CAT.tt.followers[1], CAT.tt.views[1]];
+    else suggs=[CAT.tt.followers[0], CAT.tt.likes[1]];
+  } else {
+    suggs=[CAT.ig.followers[0], CAT.ig.likes[1]];
+  }
+  suggs=suggs.filter(Boolean);
+  selUpsells=[];
+  document.getElementById('upsellSub').textContent=
+    `Agregaste ${prod.qty} ${prod.unit} de ${PLAT[p]}. ¿Le sumás algo más a tu pedido?`;
+  document.getElementById('upsellItems').innerHTML=suggs.map(s=>`
+    <div class="upsell-item" id="up-${s.id}" onclick="toggleUp('${s.id}',this)">
+      <div class="upsell-left">
+        <div class="upsell-icon icon-${s.p}">${EMOJI[s.p]}</div>
+        <div>
+          <div class="upsell-name">${s.qty} ${s.unit}</div>
+          <div class="upsell-qty">${PLAT[s.p]}</div>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="upsell-price">+$${s.price.toFixed(2)}</div>
+        <div class="upsell-check">✓</div>
+      </div>
+    </div>`).join('');
+  showOverlay();
+  document.getElementById('upsellModal').classList.add('show');
+}
+
+function toggleUp(id,el){
+  el.classList.toggle('selected');
+  selUpsells.includes(id)?selUpsells=selUpsells.filter(i=>i!==id):selUpsells.push(id);
+}
+function skipUpsell(){ commitAdd(pendingItem); closeModal('upsellModal'); pendingItem=null; selUpsells=[]; openCart(); }
+function addUpsells(){
+  commitAdd(pendingItem);
+  selUpsells.forEach(id=>{ const p=findProd(id); if(p) commitAdd({...p,username:''}); });
+  closeModal('upsellModal'); pendingItem=null; selUpsells=[]; openCart();
+}
+function commitAdd(item){
+  if(cart.find(c=>c.id===item.id)){ showToast('Ya está en tu carrito'); return; }
+  cart.push({...item});
+  const btn=document.getElementById('btn-'+item.id);
+  if(btn){btn.textContent='✓ Agregado';btn.classList.add('added');}
+  updateCart();
+  showToast(`✓ ${item.qty} ${item.unit} agregado`);
+}
+
+/* ── CART UI ── */
+function updateCart(){
+  const n=cart.length;
+  const cc=document.getElementById('cartCount');
+  cc.textContent=n; cc.classList.toggle('show',n>0);
+  const tot=cart.reduce((s,i)=>s+i.price,0);
+  document.getElementById('totalUsd').textContent=`$${tot.toFixed(2)} USD`;
+  document.getElementById('totalArs').textContent=`$${Math.round(tot*ARS).toLocaleString('es-AR')} ARS`;
+  document.getElementById('checkoutBtn').disabled=n===0;
+  document.getElementById('emptyCart').style.display=n===0?'block':'none';
+  document.getElementById('cartItems').innerHTML=cart.map((item,i)=>`
+    <div class="cart-item">
+      <div class="item-icon icon-${item.p}">${EMOJI[item.p]}</div>
+      <div class="item-info">
+        <div class="item-name">${item.qty} ${item.unit}</div>
+        <div class="item-detail">${PLAT[item.p]}</div>
+        <input class="item-username" placeholder="@usuario o link de canción" value="${item.username}"
+          oninput="cart[${i}].username=this.value"/>
+      </div>
+      <div class="item-right">
+        <div class="item-price">$${item.price.toFixed(2)}</div>
+        <div class="item-ars">$${Math.round(item.price*ARS).toLocaleString('es-AR')}</div>
+        <button class="item-remove" onclick="removeItem(${i})">✕ Quitar</button>
+      </div>
+    </div>`).join('');
+}
+function removeItem(i){
+  const item=cart[i];
+  const btn=document.getElementById('btn-'+item.id);
+  if(btn){btn.textContent='+ Agregar al carrito';btn.classList.remove('added');}
+  cart.splice(i,1); updateCart();
+}
+
+function openCart(){ document.getElementById('cartDrawer').classList.add('open'); showOverlay(); }
+function closeCart(){ document.getElementById('cartDrawer').classList.remove('open'); hideOverlay(); }
+
+/* ── CHECKOUT ── */
+function openCheckout(){
+  closeCart();
+  const tot=cart.reduce((s,i)=>s+i.price,0);
+  document.getElementById('coItems').innerHTML=cart.map(item=>`
+    <div class="co-item">
+      <span class="co-item-label">${EMOJI[item.p]} ${item.qty} ${item.unit} – ${PLAT[item.p]}${item.username?' ('+item.username+')':''}</span>
+      <span class="co-item-val">$${item.price.toFixed(2)}</span>
+    </div>`).join('');
+  document.getElementById('coUsd').textContent=`$${tot.toFixed(2)} USD`;
+  document.getElementById('coArs').textContent=`$${Math.round(tot*ARS).toLocaleString('es-AR')} ARS`;
+  document.getElementById('payUsd').textContent=`$${tot.toFixed(2)} USD`;
+  document.getElementById('payArs').textContent=`$${Math.round(tot*ARS).toLocaleString('es-AR')} ARS`;
+  // final summary
+  document.getElementById('finalSummary').innerHTML=cart.map(item=>`
+    <div class="tr-row">
+      <span class="tr-key">${EMOJI[item.p]} ${item.qty} ${item.unit}</span>
+      <span class="tr-val" style="font-family:'Outfit',sans-serif;font-size:.85rem">${item.username||'sin usuario'}</span>
+    </div>`).join('')+`
+    <div class="tr-row" style="border-top:1px solid var(--border2);margin-top:4px">
+      <span class="tr-key" style="font-weight:700">Total</span>
+      <span class="tr-val" style="color:var(--pu);font-family:'Outfit',sans-serif">$${tot.toFixed(2)} USD / $${Math.round(tot*ARS).toLocaleString('es-AR')} ARS</span>
+    </div>`;
+  goStep(1);
+  showOverlay();
+  document.getElementById('coModal').classList.add('show');
+}
+function closeCheckout(){ document.getElementById('coModal').classList.remove('show'); hideOverlay(); }
+
+function goStep(n){
+  [1,2,3].forEach(i=>{
+    document.getElementById('cs'+i).classList.toggle('active',i===n);
+    document.getElementById('sd'+i).classList.toggle('active',i===n);
+    document.getElementById('sd'+i).classList.toggle('done',i<n);
+    if(i<3) document.getElementById('sl'+i).classList.toggle('done',i<n);
+  });
+}
+
+/* ── WHATSAPP ── */
+function sendWA(){
+  const tot=cart.reduce((s,i)=>s+i.price,0);
+  const ars=Math.round(tot*ARS).toLocaleString('es-AR');
+  let msg=`Hola FollowBoost! 👋 Acabo de transferir y quiero confirmar mi pedido:\n\n`;
+  cart.forEach((item,i)=>{
+    msg+=`${i+1}. ${item.qty} ${item.unit} de ${PLAT[item.p]}`;
+    if(item.username) msg+=` → ${item.username}`;
+    msg+=` | $${item.price.toFixed(2)} USD\n`;
+  });
+  msg+=`\n💰 TOTAL: $${tot.toFixed(2)} USD / $${ars} ARS\n`;
+  msg+=`\nAdjunto el comprobante. ¡Gracias!`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+  closeCheckout();
+  cart.forEach(item=>{
+    const btn=document.getElementById('btn-'+item.id);
+    if(btn){btn.textContent='+ Agregar al carrito';btn.classList.remove('added');}
+  });
+  cart=[]; updateCart();
+  showToast('¡Pedido enviado! Te respondemos pronto 🚀');
+}
+
+/* ── UTILS ── */
+function showOverlay(){document.getElementById('overlay').classList.add('show')}
+function hideOverlay(){document.getElementById('overlay').classList.remove('show')}
+function closeAll(){ closeCart(); closeModal('upsellModal'); closeCheckout(); }
+function closeModal(id){ document.getElementById(id).classList.remove('show'); hideOverlay(); }
+function cp(txt,btn){
+  navigator.clipboard.writeText(txt).then(()=>{
+    btn.textContent='✓';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='Copiar';btn.classList.remove('copied');},2000);
+  });
+}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+/* ── SCROLL REVEAL ── */
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ── FAQ ── */
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement, open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!open) item.classList.add('open');
+  });
+});
+
+initCatalog();
+</script>
+</body>
+</html>
